@@ -1,0 +1,114 @@
+﻿{
+  "folders": [
+    {
+      "path": "backend_apartment"
+    },
+    {
+      "path": "frontend_apartment"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.pytest_cache": true,
+      "**/node_modules": true,
+      "**/dist": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Run Django Backend",
+        "type": "shell",
+        "command": ".\\.venv\\Scripts\\python.exe manage.py runserver",
+        "options": {
+          "cwd": "${workspaceFolder:backend_apartment}"
+        },
+        "isBackground": true,
+        "problemMatcher": {
+          "owner": "custom",
+          "pattern": {
+            "regexp": ".*"
+          },
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": ".*Starting development server.*|.*Watching for file changes.*",
+            "endsPattern": ".*Starting development server at.*|.*Watching for file changes with StatReloader.*"
+          }
+        },
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "group": "servers"
+        }
+      },
+      {
+        "label": "Run React Frontend",
+        "type": "shell",
+        "command": "cmd /c npm run dev",
+        "options": {
+          "cwd": "${workspaceFolder:frontend_apartment}"
+        },
+        "isBackground": true,
+        "problemMatcher": {
+          "owner": "custom",
+          "pattern": {
+            "regexp": ".*"
+          },
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": ".*vite.*",
+            "endsPattern": ".*Local:.*http://.*5173.*"
+          }
+        },
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated",
+          "group": "servers"
+        }
+      },
+      {
+        "label": "Run Fullstack",
+        "dependsOrder": "parallel",
+        "dependsOn": [
+          "Run Django Backend",
+          "Run React Frontend"
+        ]
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Launch Django Backend",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder:backend_apartment}\\manage.py",
+        "args": [
+          "runserver"
+        ],
+        "django": true,
+        "cwd": "${workspaceFolder:backend_apartment}",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Launch React Frontend",
+        "type": "node-terminal",
+        "request": "launch",
+        "command": "cmd /c npm run dev",
+        "cwd": "${workspaceFolder:frontend_apartment}"
+      }
+    ],
+    "compounds": [
+      {
+        "name": "Launch Fullstack",
+        "configurations": [
+          "Launch Django Backend",
+          "Launch React Frontend"
+        ]
+      }
+    ]
+  }
+}
